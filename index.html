@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Norte Dental Studio — Chat Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .chat-canvas {
+            background-color: #efeae2;
+            background-image: radial-gradient(#d8d0c5 0.75px, transparent 0.75px);
+            background-size: 16px 16px;
+        }
+    </style>
+</head>
+
+<body class="bg-stone-200 text-stone-900 min-h-screen flex flex-col items-center justify-center p-3 sm:p-6 font-sans">
+
+    <div
+        class="w-full max-w-md bg-white rounded-2xl shadow-xl overflow-hidden flex flex-col h-[620px] border border-stone-300">
+        <!-- Top Bar -->
+        <header class="bg-[#075E54] text-white px-4 py-3 flex items-center justify-between shadow-sm">
+            <div class="flex items-center gap-3">
+                <div
+                    class="w-10 h-10 rounded-full bg-emerald-700 border border-white/20 flex items-center justify-center font-semibold text-sm tracking-wide">
+                    ND
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-semibold text-sm sm:text-base leading-tight">Norte Dental Studio</h1>
+                        <span
+                            class="text-[10px] uppercase tracking-wider bg-black/25 text-emerald-100 px-1.5 py-0.5 rounded">
+                            Simulated Demo
+                        </span>
+                    </div>
+                    <p class="text-xs text-emerald-100/90 flex items-center gap-1.5 mt-0.5">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
+                        Automated reply &middot; Instant response
+                    </p>
+                </div>
+            </div>
+
+            <!-- Generic Phone Icon -->
+            <span title="Simulated messaging channel" class="p-2 rounded-full bg-white/10 text-emerald-50">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z" />
+                </svg>
+            </span>
+        </header>
+
+        <!-- Quick Test Bar -->
+        <div class="bg-[#f0f2f5] border-b border-stone-200 px-3 py-2 flex gap-2 overflow-x-auto text-xs">
+            <button type="button" onclick="sendQuick('How much is teeth whitening?')"
+                class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
+                Pricing
+            </button>
+            <button type="button" onclick="sendQuick('Are you open on Saturday?')"
+                class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
+                Hours
+            </button>
+            <button type="button" onclick="sendQuick('Write me a Python script')"
+                class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
+                Test off-topic block
+            </button>
+        </div>
+
+        <!-- Messages Area -->
+        <main id="chat-box" class="chat-canvas flex-1 p-4 space-y-2.5 overflow-y-auto flex flex-col">
+            <div
+                class="self-start bg-white text-stone-800 text-sm px-3.5 py-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm">
+                <p>Hi! Welcome to Norte Dental Studio. Ask me about our services, prices, hours, or booking an
+                    appointment.</p>
+                <div class="text-[10px] text-stone-400 text-right mt-1">Now</div>
+            </div>
+        </main>
+
+        <!-- Composer -->
+        <form id="chat-form" class="bg-[#f0f2f5] px-3 py-2.5 flex items-center gap-2 border-t border-stone-200">
+            <input id="user-input" type="text" maxlength="400" placeholder="Type a message..." required
+                class="flex-1 bg-white text-sm rounded-full px-4 py-2.5 border border-stone-300 focus:outline-none focus:border-[#075E54]" />
+            <button type="submit" id="send-btn" aria-label="Send message"
+                class="bg-[#075E54] hover:bg-[#064e46] disabled:opacity-50 text-white w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer">
+                <svg class="w-4 h-4 translate-x-0.5" fill="none" stroke="currentColor" stroke-width="2"
+                    viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5" />
+                </svg>
+            </button>
+        </form>
+    </div>
+
+    <script>
+        const chatBox = document.getElementById("chat-box");
+        const chatForm = document.getElementById("chat-form");
+        const userInput = document.getElementById("user-input");
+        const sendBtn = document.getElementById("send-btn");
+        const history = [];
+
+        function getTimeLabel() {
+            return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+        }
+
+        const doubleCheckSvg = `
+      <svg class="w-3.5 h-3.5 inline-block text-sky-600 ml-1" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M2 12.5l4.5 4.5L15 7.5M8.5 12.5l4.5 4.5L21.5 7.5" />
+      </svg>
+    `;
+
+        function appendMessage(text, isUser) {
+            const bubble = document.createElement("div");
+            const time = getTimeLabel();
+
+            if (isUser) {
+                bubble.className = "self-end bg-[#dcf8c6] text-stone-900 text-sm px-3.5 py-2 rounded-xl rounded-tr-none max-w-[85%] shadow-sm";
+                bubble.innerHTML = `
+          <p class="break-words"></p>
+          <div class="text-[10px] text-stone-500 flex items-center justify-end mt-1">
+            <span>${time}</span>${doubleCheckSvg}
+          </div>
+        `;
+                bubble.querySelector("p").textContent = text;
+            } else {
+                bubble.className = "self-start bg-white text-stone-800 text-sm px-3.5 py-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm";
+                bubble.innerHTML = `
+          <p class="break-words whitespace-pre-line"></p>
+          <div class="text-[10px] text-stone-400 text-right mt-1">${time}</div>
+        `;
+                bubble.querySelector("p").textContent = text;
+            }
+
+            chatBox.appendChild(bubble);
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        async function sendMessage(text) {
+            appendMessage(text, true);
+            userInput.value = "";
+            sendBtn.disabled = true;
+
+            try {
+                const res = await fetch("/api/chat", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ message: text, history }),
+                });
+                const data = await res.json();
+                const reply = data.reply || data.error || "Something went wrong.";
+                appendMessage(reply, false);
+                history.push({ role: "user", text }, { role: "model", text: reply });
+            } catch {
+                appendMessage("Connection error. Please try again.", false);
+            } finally {
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        function sendQuick(text) {
+            sendMessage(text);
+        }
+
+        chatForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = userInput.value.trim();
+            if (text) sendMessage(text);
+        });
+    </script>
+</body>
+
+</html>
