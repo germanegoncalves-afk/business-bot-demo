@@ -1,7 +1,7 @@
 // api/chat.js — Vercel Serverless Function
 
 const rateLimitMap = new Map();
-const MAX_REQUESTS_PER_MINUTE = 12;
+const MAX_REQUESTS_PER_MINUTE = 3;
 
 const BUSINESS_SYSTEM_PROMPT = `
 You are the virtual customer support assistant for "Norte Dental Studio" (a sample dental clinic).
