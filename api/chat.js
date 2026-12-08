@@ -70,7 +70,7 @@ export default async function handler(req, res) {
           system_instruction: { parts: [{ text: BUSINESS_SYSTEM_PROMPT }] },
           contents,
           generationConfig: {
-            maxOutputTokens: 250,
+            maxOutputTokens: 800,
             temperature: 0.3,
           },
         }),
