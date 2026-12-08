@@ -31,12 +31,12 @@
                         <h1 class="font-semibold text-sm sm:text-base leading-tight">Norte Dental Studio</h1>
                         <span
                             class="text-[10px] uppercase tracking-wider bg-black/25 text-emerald-100 px-1.5 py-0.5 rounded">
-                            Simulated Demo
+                            DEMO
                         </span>
                     </div>
                     <p class="text-xs text-emerald-100/90 flex items-center gap-1.5 mt-0.5">
                         <span class="w-2 h-2 rounded-full bg-emerald-400 inline-block"></span>
-                        Automated reply &middot; Instant response
+                        Respuesta automática &middot;
                     </p>
                 </div>
             </div>
@@ -52,15 +52,15 @@
 
         <!-- Quick Test Bar -->
         <div class="bg-[#f0f2f5] border-b border-stone-200 px-3 py-2 flex gap-2 overflow-x-auto text-xs">
-            <button type="button" onclick="sendQuick('How much is teeth whitening?')"
+            <button type="button" onclick="sendQuick('¿Cuáles son sus precios?')"
                 class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
                 Pricing
             </button>
-            <button type="button" onclick="sendQuick('Are you open on Saturday?')"
+            <button type="button" onclick="sendQuick('Horarios')"
                 class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
                 Hours
             </button>
-            <button type="button" onclick="sendQuick('Write me a Python script')"
+            <button type="button" onclick="sendQuick('Prueba fuera de tema')"
                 class="shrink-0 bg-white border border-stone-300 hover:bg-stone-50 px-3 py-1 rounded-full cursor-pointer">
                 Test off-topic block
             </button>
@@ -70,15 +70,14 @@
         <main id="chat-box" class="chat-canvas flex-1 p-4 space-y-2.5 overflow-y-auto flex flex-col">
             <div
                 class="self-start bg-white text-stone-800 text-sm px-3.5 py-2 rounded-xl rounded-tl-none max-w-[85%] shadow-sm">
-                <p>Hi! Welcome to Norte Dental Studio. Ask me about our services, prices, hours, or booking an
-                    appointment.</p>
+                <p>¡Hola! Soy el asistente virtual de Norte Dental Studio. ¿En qué te puedo ayudar hoy?</p>
                 <div class="text-[10px] text-stone-400 text-right mt-1">Now</div>
             </div>
         </main>
 
         <!-- Composer -->
         <form id="chat-form" class="bg-[#f0f2f5] px-3 py-2.5 flex items-center gap-2 border-t border-stone-200">
-            <input id="user-input" type="text" maxlength="400" placeholder="Type a message..." required
+            <input id="user-input" type="text" maxlength="400" placeholder="Escribe un mensaje..." required
                 class="flex-1 bg-white text-sm rounded-full px-4 py-2.5 border border-stone-300 focus:outline-none focus:border-[#075E54]" />
             <button type="submit" id="send-btn" aria-label="Send message"
                 class="bg-[#075E54] hover:bg-[#064e46] disabled:opacity-50 text-white w-10 h-10 rounded-full flex items-center justify-center shrink-0 transition-colors cursor-pointer">
