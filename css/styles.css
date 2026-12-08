@@ -1,0 +1,32 @@
+.chat-bg {
+    background-color: #efeae2;
+    background-image: radial-gradient(#d8d0c5 0.75px, transparent 0.75px);
+    background-size: 16px 16px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(120, 113, 108, 0.35) transparent;
+}
+
+.chat-bg::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-bg::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-bg::-webkit-scrollbar-thumb {
+    background-color: rgba(120, 113, 108, 0.35);
+    border-radius: 9999px;
+}
+
+.chat-bg::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(120, 113, 108, 0.55);
+}
+
+.quick-bar {
+    scrollbar-width: none;
+}
+
+.quick-bar::-webkit-scrollbar {
+    display: none;
+}
